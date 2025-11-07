@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Assignment - Chapter 3 (Variables for Numbers)</title>
+  <style>
+    :root{
+      --bg1: #0b0b0b;
+      --bg2: #1a0a0a;
+      --accent: #e53935;
+      --accent-dark: #8b0000;
+      --card-bg: rgba(255,255,255,0.02);
+      --text: #f5f5f5;
+      --muted: #cfcfcf;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      color:var(--text);
+      padding:40px;
+      line-height:1.6;
+      min-height:100vh;
+      background: linear-gradient(120deg,var(--bg1),var(--bg2));
+      background-size:400% 400%;
+      animation: bgShift 12s ease infinite;
+    }
+
+    @keyframes bgShift{
+      0%{background-position:0% 50%}
+      50%{background-position:100% 50%}
+      100%{background-position:0% 50%}
+    }
+
+    h1{
+      text-align:center;
+      text-transform:uppercase;
+      color:var(--accent);
+      letter-spacing:2px;
+      margin-bottom:28px;
+      font-size:26px;
+      text-shadow:0 2px 10px rgba(229,57,53,0.2);
+      animation: glow 3s ease-in-out infinite;
+    }
+    @keyframes glow{
+      0%,100%{text-shadow:0 2px 8px rgba(229,57,53,0.12)}
+      50%{text-shadow:0 8px 28px rgba(229,57,53,0.35)}
+    }
+
+    .box{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(229,57,53,0.10);
+      padding:18px 18px 20px 20px;
+      border-radius:12px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.6);
+      margin-bottom:20px;
+      position:relative;
+      overflow:hidden;
+      transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .box:hover{
+      transform: translateY(-8px);
+      box-shadow: 0 20px 46px rgba(229,57,53,0.18);
+      border-color: var(--accent);
+    }
+
+    /* decorative left stripe */
+    .box::before{
+      content:"";
+      position:absolute;
+      left:0;
+      top:0;
+      bottom:0;
+      width:6px;
+      background: linear-gradient(180deg,var(--accent),var(--accent-dark));
+      border-top-left-radius:12px;
+      border-bottom-left-radius:12px;
+    }
+
+    .box h2{
+      margin:0 0 10px 12px;
+      color:var(--text);
+      font-size:18px;
+      font-weight:600;
+    }
+
+    button{
+      display:inline-block;
+      margin:10px 12px;
+      padding:10px 18px;
+      border:0;
+      border-radius:8px;
+      background: linear-gradient(90deg,var(--accent),var(--accent-dark));
+      color:#fff;
+      font-size:15px;
+      cursor:pointer;
+      box-shadow: 0 8px 18px rgba(229,57,53,0.18);
+      transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+      outline:none;
+      position:relative;
+      overflow:hidden;
+    }
+    button:hover{
+      transform: translateY(-4px) scale(1.02);
+      filter: brightness(1.04);
+      box-shadow: 0 18px 36px rgba(229,57,53,0.24);
+    }
+    button:active{ transform: translateY(0) scale(0.99); }
+
+    /* subtle floating effect */
+    @keyframes floatBtn {
+      0%,100%{ transform: translateY(0) }
+      50%{ transform: translateY(-4px) }
+    }
+    button { animation: floatBtn 6s ease-in-out infinite; }
+
+    p{ font-size:15px; color:var(--muted); margin:0 12px 10px; }
+    code{ background: rgba(0,0,0,0.35); padding:2px 6px; border-radius:4px; color:#fff; font-family:monospace; }
+
+    #rulesOutput{ padding:12px; margin:0 12px; color:var(--muted); line-height:1.5; }
+
+    /* small responsive tweaks */
+    @media (max-width:600px){
+      body{ padding:18px; }
+      h1{ font-size:20px; }
+      .box h2{ font-size:16px; }
+      button{ width:100%; margin-left:0; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Chapter 3 - Variables for Numbers</h1>
+
+  <div class="box">
+    <h2>Q1-2: Declare and assign variable “caseQty”</h2>
+    <button onclick="caseQtyFunc()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q3-4: Variables for math operations</h2>
+    <button onclick="mathExample()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q5: orderTotal example</h2>
+    <button onclick="orderTotalFunc()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q6: Change value by adding a number</h2>
+    <button onclick="changeValue()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q7: Declare 3 variables in one statement</h2>
+    <button onclick="threeVars()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q8: 5 legal & 5 illegal variable names</h2>
+    <button onclick="variableRules()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q9: Display Rules for Naming JS Variables</h2>
+    <div id="rulesOutput"></div>
+  </div>
+
+  <div class="box">
+    <h2>Q10: Two numbers + add them and show result</h2>
+    <button onclick="addNumbers()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q11: Subtraction, Multiplication, Division, Modulus</h2>
+    <button onclick="mathOps()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q12: JS Math Expression steps</h2>
+    <button onclick="mathSteps()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q13: Movie Ticket Price</h2>
+    <button onclick="movieCost()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q14: Multiplication Table</h2>
+    <button onclick="tableFunc()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q15: Temperature Converter</h2>
+    <button onclick="tempConverter()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q16: Shopping Cart Total</h2>
+    <button onclick="shoppingCart()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q17: Marks & Percentage</h2>
+    <button onclick="marksPercentage()">Run Example</button>
+  </div>
+
+  <script>
+    // Q1 & Q2
+    function caseQtyFunc() {
+      var caseQty = 144;
+      alert("caseQty = " + caseQty);
+    }
+
+    // Q3-4
+    function mathExample() {
+      var num = "9";
+      num = Number(num);
+      var sum = num + 5;
+      alert("num + 5 = " + sum);
+    }
+
+    // Q5
+    function orderTotalFunc() {
+      var merchTotal = 100;
+      var shippingCharge = 10;
+      var orderTotal = merchTotal + shippingCharge;
+      alert("Order Total = " + orderTotal);
+    }
+
+    // Q6
+    function changeValue() {
+      var value = 20;
+      value = value + 5;
+      alert("New value after adding 5 = " + value);
+    }
+
+    // Q7
+    function threeVars() {
+      var a = 5, b = 10, c = 15;
+      alert("Three variables declared:\n a = " + a + ", b = " + b + ", c = " + c);
+    }
+
+    // Q8
+    function variableRules() {
+      alert("5 Legal names:\nmyName, _total, $price, userName1, studentAge\n\n5 Illegal names:\n1user, my-name, var, alert, @age");
+    }
+
+    // Q9
+    document.getElementById("rulesOutput").innerHTML = `
+      <h3>Rules for naming JS variables</h3>
+      <p>Variable names can only contain letters, numbers, $, and _ .<br>
+      For example: <code>$my_1stVariable</code></p>
+      <p>Variables must begin with a letter, $, or _ .<br>
+      For example: <code>$name</code>, <code>_name</code>, or <code>name</code></p>
+      <p>Variable names are case <strong>sensitive</strong>.</p>
+      <p>Variable names should not be JS <strong>keywords</strong>.</p>
+    `;
+
+    // Q10
+    function addNumbers() {
+      var num1 = 10;
+      var num2 = 5;
+      var result = num1 + num2;
+      alert("Sum = " + result);
+    }
+
+    // Q11
+    function mathOps() {
+      var a = 12, b = 4;
+      alert("Subtraction: " + (a - b) +
+            "\nMultiplication: " + (a * b) +
+            "\nDivision: " + (a / b) +
+            "\nModulus: " + (a % b));
+    }
+
+    // Q12 (Fixed version)
+    function mathSteps() {
+      var myVar;
+      var msg = "";
+      msg += "Value after variable declaration is: " + myVar + "\n";
+      myVar = 5;
+      msg += "Initial value: " + myVar + "\n";
+      myVar++;
+      msg += "Value after increment is: " + myVar + "\n";
+      myVar += 7;
+      msg += "Value after addition is: " + myVar + "\n";
+      myVar--;
+      msg += "Value after decrement is: " + myVar + "\n";
+      var remainder = myVar % 3;
+      msg += "The remainder is: " + remainder;
+      alert(msg);
+    }
+
+    // Q13
+    function movieCost() {
+      var ticketPrice = 600;
+      var totalCost = ticketPrice * 5;
+      alert("Total cost for 5 tickets = " + totalCost + " PKR");
+    }
+
+    // Q14
+    function tableFunc() {
+      var num = 5;
+      var output = "";
+      for (var i = 1; i <= 10; i++) {
+        output += num + " x " + i + " = " + (num * i) + "\n";
+      }
+      alert(output);
+    }
+
+    // Q15
+    function tempConverter() {
+      var celsius = 25;
+      var fahrenheit = (celsius * 9/5) + 32;
+      alert(celsius + "°C is " + fahrenheit + "°F");
+
+      var f = 77;
+      var c = (f - 32) * 5/9;
+      alert(f + "°F is " + c.toFixed(2) + "°C");
+    }
+
+    // Q16
+    function shoppingCart() {
+      var priceItem1 = 650;
+      var priceItem2 = 100;
+      var qtyItem1 = 3;
+      var qtyItem2 = 7;
+      var shipping = 100;
+      var total = (priceItem1 * qtyItem1) + (priceItem2 * qtyItem2) + shipping;
+      alert("Total cost of your order is: " + total + " PKR");
+    }
+
+    // Q17
+    function marksPercentage() {
+      var totalMarks = 500;
+      var obtainedMarks = 375;
+      var percentage = (obtainedMarks / totalMarks) * 100;
+      alert("Marks Obtained: " + obtainedMarks + "\nTotal Marks: " + totalMarks + "\nPercentage: " + percentage + "%");
+    }
+  </script>
+</body>
+</html>

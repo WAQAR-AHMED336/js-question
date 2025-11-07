@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Assignment - Chapter 2 (Variables for String)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #1a1a1a;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      text-transform: uppercase;
+      color: #ff0000;
+      animation: glow 2s ease-in-out infinite;
+    }
+    .box {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(255,0,0,0.2);
+      margin-bottom: 25px;
+      transition: transform 0.3s;
+    }
+    .box:hover {
+      transform: scale(1.02);
+    }
+    h2 {
+      color: #ff3333;
+    }
+    button {
+      display: block;
+      margin: 12px auto;
+      padding: 10px 18px;
+      border: 2px solid #ff0000;
+      border-radius: 6px;
+      background-color: #000000;
+      color: #ff0000;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    button:hover {
+      background-color: #ff0000;
+      color: #000000;
+      transform: translateY(-3px);
+    }
+    @keyframes glow {
+      0% { text-shadow: 0 0 5px #ff0000; }
+      50% { text-shadow: 0 0 20px #ff0000; }
+      100% { text-shadow: 0 0 5px #ff0000; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Chapter 2 - Variables for String</h1>
+
+  <div class="box">
+    <h2>Q1: Declare any variable in camelCase format</h2>
+    <button onclick="camelCaseExample()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q2: Declare a variable without defining it, then assign a string</h2>
+    <button onclick="declareLater()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q3: Declare the variable teamName and alert your team name</h2>
+    <button onclick="teamNameExample()">Run Example</button>
+  </div>
+
+  <div class="box">
+    <h2>Q4: Change variable value (bestMan)</h2>
+    <button onclick="bestManChange()">Run Example</button>
+  </div>
+
+  <script>
+    // Q1: camelCase variable
+    function camelCaseExample() {
+      var myFavoriteFood = "Biryani";
+      alert("My favorite food is " + myFavoriteFood);
+    }
+
+    // Q2: Declare without defining, then assign a string
+    function declareLater() {
+      var myPet;
+      myPet = "Cat";
+      alert("My pet is a " + myPet);
+    }
+
+    // Q3: teamName variable
+    function teamNameExample() {
+      var teamName = "Code Warriors";
+      alert("Our team name is: " + teamName);
+    }
+
+    // Q4: change variable value
+    function bestManChange() {
+      var bestMan = "Charlie";
+      bestMan = "Waqar";
+      alert("New best man is: " + bestMan);
+    }
+  </script>
+</body>
+</html>
